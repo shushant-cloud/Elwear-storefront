@@ -1,0 +1,13 @@
+export type Product = { slug: string; name: string; price: number; collection: string; description: string; images: string[]; badge?: string; colors: string[] };
+const image = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1400&q=85`;
+export const products: Product[] = [
+  { slug: "elwear-printed-black-tee", name: "ELWear Printed Black Tee", price: 1000, collection: "Graphic Archive", description: "A black printed round-neck T-shirt made for everyday streetwear rotation.", images: [image("photo-1521572163474-6864f9cf17ab"), image("photo-1503341504253-dff4815485f1")], badge: "ELWEAR ORIGINAL", colors: ["Black"] },
+  { slug: "midnight-lotus-tee", name: "Midnight Lotus Tee", price: 2490, collection: "Bloom State", description: "A heavyweight cotton tee with a quiet, midnight-bloom graphic.", images: [image("photo-1521572163474-6864f9cf17ab"), image("photo-1503341504253-dff4815485f1")], badge: "NEW DROP", colors: ["Obsidian", "Bone"] },
+  { slug: "wild-poppy-tee", name: "Wild Poppy Tee", price: 2490, collection: "Bloom State", description: "Soft structure, oversized silhouette and a hand-drawn floral mark.", images: [image("photo-1529139574466-a303027c1d8b"), image("photo-1523398002811-999ca8dec234")], colors: ["Vintage Black"] },
+  { slug: "race-club-tee", name: "Race Club Tee", price: 2690, collection: "Street Archive", description: "Motorsport energy distilled into a considered everyday essential.", images: [image("photo-1496747611176-843222e1e57c"), image("photo-1515886657613-9f3515b0c78f")], badge: "BESTSELLER", colors: ["Asphalt"] },
+  { slug: "sakura-drift-tee", name: "Sakura Drift Tee", price: 2490, collection: "Bloom State", description: "An airy graphic tee with oversized shoulders and a soft washed finish.", images: [image("photo-1485230895905-ec40ba36b9bc"), image("photo-1539109136881-3be0616acf4b")], colors: ["Stone"] },
+  { slug: "astronaut-tee", name: "Astronaut Tee", price: 2790, collection: "Graphic Archive", description: "A cosmic study printed on dense 280 GSM jersey.", images: [image("photo-1509631179647-0177331693ae"), image("photo-1541101767792-f9b2b1c4f127")], colors: ["Black"] },
+  { slug: "angels-are-calling-tee", name: "Angels Are Calling Tee", price: 2790, collection: "Graphic Archive", description: "A graphic with presence. Built for repetition, not a single season.", images: [image("photo-1551028719-00167b16eac5"), image("photo-1483985988355-763728e1935b")], badge: "LIMITED", colors: ["Charcoal"] }
+];
+export const money = (value: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value);
+export const getProduct = (slug: string) => products.find((item) => item.slug === slug);
